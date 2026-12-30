@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#06151d">
+  <meta name="description" content="พิธีแบ่งบุญและอุทิศส่วนกุศลให้สัมภเวสี ส่งท้ายปี">
+  <title>ทำบุญให้สัมภเวสี ส่งท้ายปี</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Trirong:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{color-scheme:dark;--ink:#f1eadb;--soft:#dbe3df;--flame:#f6bd6a;--deep:#04121a}
+    *{box-sizing:border-box}
+    html,body{min-height:100%;margin:0}
+    body{background:var(--deep);color:var(--ink);font:400 17px/1.7 Trirong,"Noto Serif Thai",serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+    #scene{position:fixed;inset:0;width:100%;height:100%}
+    #altar{position:fixed;z-index:1;right:4vw;bottom:0;width:min(600px,54vw);height:45vh;display:flex;align-items:end;justify-content:center;gap:clamp(20px,5vw,68px);padding-bottom:3vh;pointer-events:none}
+    .offering{position:relative;display:grid;place-items:center;filter:brightness(.7);transition:filter 1.8s}
+    .lit .offering{filter:brightness(1.15)}
+    .candle{width:24px;height:110px;border-radius:8px 8px 3px 3px;background:linear-gradient(90deg,#9c6428,#ffe9b8 35%,#d19a4d 75%,#714318);box-shadow:0 10px 24px #faaf5130}
+    .wick{position:absolute;top:-9px;width:2px;height:10px;background:#1e130a}
+    .fire{position:absolute;top:-42px;width:20px;height:34px;border-radius:65% 35% 55% 45%;background:radial-gradient(ellipse at 55% 75%,#fffbe6 0 18%,#ffe49a 33%,#ff9a3a 75%,transparent 78%);opacity:0;transform-origin:50% 100%}
+    .lit .fire{opacity:1;animation:flicker 2.4s ease-in-out infinite}
+    @keyframes flicker{50%{transform:rotate(5deg) scale(.9,1.08)}}
+    .incense{width:3px;height:105px;background:linear-gradient(#6c2519 0 75%,#bd4431 75%);box-shadow:-11px 0 #74291c,11px 0 #74291c}
+    .incense:before{content:"";position:absolute;top:-3px;left:50%;width:7px;height:7px;border-radius:50%;background:#ff7744;transform:translateX(-50%);box-shadow:0 0 18px 8px #f76a38aa}
+    .bowl{width:102px;height:39px;border-radius:8px 8px 50% 50%;background:linear-gradient(#aa7434,#42280f 45%,#96652e);box-shadow:inset 0 5px #d4a557}
+    .water{position:absolute;top:3px;width:82px;height:10px;border-radius:50%;background:linear-gradient(90deg,#18414a,#8ab0a7,#19404a)}
+    #ui{position:fixed;z-index:2;left:clamp(20px,7vw,120px);top:0;bottom:0;width:min(440px,40vw);display:grid;align-items:center;pointer-events:none}
+    .step{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .7s,transform .7s,visibility 0s .7s}
+    .step.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s .2s,transform .8s .2s;pointer-events:auto}
+    h1,h2{font-weight:600;line-height:1.35;text-wrap:balance}
+    h1{font-size:clamp(34px,4.4vw,56px);margin:0}
+    h2{font-size:clamp(27px,3vw,38px);margin:0}
+    p{margin:12px 0 0;color:var(--soft);text-shadow:0 0 12px #04121a,0 0 3px #04121a88}
+    .date{font-size:15px;color:var(--flame);margin:0 0 6px}
+    button{font:inherit;color:inherit;cursor:pointer}
+    .go{margin-top:24px;min-height:52px;padding:8px 30px;border:0;border-radius:3px;background:var(--flame);color:#2a1705;font-weight:600;font-size:18px}
+    .go:hover{background:#ffd08a}
+    .plain{margin-top:22px;min-height:48px;padding:7px 18px;background:none;border:1px solid #f1eadb55;border-radius:3px}
+    :focus-visible{outline:2px solid #fff;outline-offset:3px}
+    fieldset{border:0;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+    legend,.name{color:var(--soft);font-weight:300}
+    legend{margin-bottom:8px}
+    fieldset label{position:relative;cursor:pointer}
+    fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+    fieldset span{display:block;min-height:44px;padding:7px 14px;border:1px solid #f1eadb40;border-radius:3px;background:#04121a88}
+    fieldset input:checked+span{border-color:var(--flame);color:var(--flame)}
+    fieldset input:focus-visible+span{outline:2px solid white;outline-offset:2px}
+    .name{display:block;margin-top:14px}
+    #who{display:block;width:100%;margin-top:4px;min-height:46px;background:none;border:0;border-bottom:1px solid #f1eadb66;color:#fff;font:400 18px Trirong,serif;padding:6px 2px}
+    #who::placeholder{color:#8fa1a3}
+    .verse{margin-top:14px;font-size:clamp(22px,2.2vw,28px);line-height:1.75;color:var(--ink)}
+    .verse span{display:block;opacity:.35;transition:opacity .8s,color .8s}
+    .verse .on{opacity:1;color:#ffdc9f}
+    #hold{position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;min-width:220px;background:#04121a99;color:var(--ink);border:1px solid var(--flame)}
+    #hold:before{content:"";position:absolute;inset:0;background:var(--flame);opacity:.28;transform:scaleX(var(--p,0));transform-origin:left}
+    #hold b{position:relative}
+    .note{font-size:15px}
+    @media(max-width:820px){
+      #ui{left:0;right:0;width:auto;padding:52px 22px 0;bottom:33vh;align-items:center;text-align:center}
+      #altar{right:50%;transform:translateX(50%);width:min(100vw,520px);height:37vh;gap:36px}
+      .candle{height:74px}.incense{height:74px}.bowl{width:85px}
+      p{margin-top:8px;font-size:16px;line-height:1.6}.go,.plain{margin-top:16px}
+      fieldset{justify-content:center}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div id="altar" aria-hidden="true">
+    <div class="offering" id="candle"><span class="fire"></span><span class="wick"></span><span class="candle"></span></div>
+    <div class="offering"><span class="incense"></span></div>
+    <div class="offering"><span class="water"></span><span class="bowl"></span></div>
+  </div>
+  <main id="ui">
+    <section class="step on">
+      <p class="date" id="date"></p>
+      <h1>ทำบุญให้สัมภเวสี</h1>
+      <p>แสงเย็นๆ ที่ลอยอยู่เหนือน้ำ คือวิญญาณที่ยังไม่มีที่ไป และไม่มีใครทำบุญให้ ก่อนหมดปีนี้ แบ่งบุญให้เขาสักหน่อย</p>
+      <button class="go" id="b0">เริ่มทำบุญ</button>
+    </section>
+    <section class="step">
+      <h2>จุดเทียนกับธูปก่อน</h2>
+      <p>แตะที่เทียนบนท่าน้ำ หรือกดปุ่มนี้ก็ได้</p>
+      <button class="go" id="b1">จุดไฟ</button>
+    </section>
+    <section class="step">
+      <h2>จะแบ่งบุญอะไรให้เขา</h2>
+      <fieldset id="merit"><legend>บุญที่คุณทำมา หรือตั้งใจจะทำ</legend></fieldset>
+      <label class="name" for="who">ให้ใครเป็นพิเศษไหม (ไม่ใส่ก็ได้)</label>
+      <input id="who" maxlength="34" autocomplete="off" placeholder="เช่น ดวงวิญญาณแถวบ้าน">
+      <button class="go" id="b2">ไปกรวดน้ำ</button>
+    </section>
+    <section class="step">
+      <h2>กรวดน้ำ</h2>
+      <div class="verse" id="verse"><span>ภูตา วา สัมภะเวสี วา</span><span>สัพเพ สัตตา</span><span>ภะวันตุ สุขิตัตตา</span></div>
+      <p class="note">ทั้งผู้ที่เกิดแล้ว และผู้ที่ยังแสวงหาที่เกิด ขอให้ทุกชีวิตมีความสุข<br>จากกรณียเมตตสูตร</p>
+      <button class="go" id="hold" aria-label="กดค้างเพื่อรินน้ำ"><b>กดค้างเพื่อรินน้ำ</b></button>
+    </section>
+    <section class="step" aria-live="polite">
+      <h2>ไปดีนะ</h2>
+      <p id="done"></p>
+      <p class="note" id="stars"></p>
+      <button class="plain" id="again">แบ่งบุญให้อีก</button>
+    </section>
+  </main>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const steps = [...document.querySelectorAll(".step")];
+      const canvas = $("scene"), ctx = canvas.getContext("2d");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const thai = n => String(n).replace(/\d/g, d => "๐๑๒๓๔๕๖๗๘๙"[d]);
+      const today = new Date();
+      $("date").textContent = `คืนวันที่ ${thai(today.getDate())} ${today.toLocaleDateString("th-TH",{month:"long"})} ${thai(today.getFullYear()+543)}`;
+      const merits = [["ให้ทาน","การให้ทาน"],["ใส่บาตร","การใส่บาตร"],["สวดมนต์","การสวดมนต์"],["ช่วยคนช่วยสัตว์","การช่วยคนช่วยสัตว์"],["งดทำบาป","การงดทำบาป"]];
+      $("merit").insertAdjacentHTML("beforeend", merits.map(([label],i) =>
+        `<label><input type="radio" name="merit" value="${i}"${i===0?" checked":""}><span>${label}</span></label>`).join(""));
+      let step=0, pouring=false, progress=0, time=0, width=0, height=0, scale=1, lanterns=[], count=0;
+      try { count=Number(localStorage.getItem("merit-stars"))||0; } catch {}
+      const go = n => { step=n; steps.forEach((s,i)=>s.classList.toggle("on",i===n)); };
+      function resize(){
+        scale=Math.min(devicePixelRatio||1,2); width=innerWidth; height=innerHeight;
+        canvas.width=width*scale; canvas.height=height*scale;
+      }
+      function paint(now){
+        const dt=Math.min(.05,(now-time)/1000||.016); time=now;
+        ctx.setTransform(scale,0,0,scale,0,0);
+        const horizon=height*.58, mobile=width<=820;
+        let g=ctx.createLinearGradient(0,0,0,height);
+        g.addColorStop(0,"#030c14");g.addColorStop(.45,"#0a2935");g.addColorStop(.7,"#17414b");g.addColorStop(1,"#06151d");
+        ctx.fillStyle=g;ctx.fillRect(0,0,width,height);
+        ctx.fillStyle="#f1eadb";ctx.globalAlpha=.83;ctx.beginPath();
+        const mx=mobile?width*.14:width*.84,my=height*.17,r=Math.min(32,height*.04);
+        ctx.arc(mx,my,r,Math.PI/2,-Math.PI/2);ctx.ellipse(mx,my,r*.18,r,0,-Math.PI/2,Math.PI/2);ctx.fill();ctx.globalAlpha=1;
+        for(let i=0;i<36;i++){const x=(i*173.7)%width,y=(i*97.3)%(horizon*.7);ctx.globalAlpha=.25+.45*Math.sin(now/1300+i)**2;ctx.fillStyle="#fff4d6";ctx.fillRect(x,y,1.5,1.5)}
+        ctx.globalAlpha=1;
+        ctx.fillStyle="#09232b";ctx.beginPath();ctx.moveTo(0,horizon);
+        for(let x=0;x<=width;x+=8)ctx.lineTo(x,horizon-22-Math.sin(x*.008)*15-Math.sin(x*.021)*8);
+        ctx.lineTo(width,height);ctx.lineTo(0,height);ctx.fill();
+        ctx.fillStyle="#06171d";ctx.beginPath();ctx.moveTo(width*.42,horizon);
+        for(let i=0;i<3;i++){const x=width*(.43+i*.045);ctx.moveTo(x,horizon);ctx.lineTo(x,horizon-70-i*17);ctx.lineTo(x+7,horizon-70-i*17);ctx.lineTo(x+7,horizon);}
+        ctx.fill();
+        const reflection=ctx.createLinearGradient(0,horizon,0,height);
+        reflection.addColorStop(0,"#d4c69544");reflection.addColorStop(.5,"#17414b22");reflection.addColorStop(1,"#04121a");
+        ctx.fillStyle=reflection;ctx.fillRect(0,horizon,width,height-horizon);
+        for(let i=0;i<28;i++){const y=horizon+((i*37+now*.018)%(height-horizon));ctx.globalAlpha=.05+(i%4)*.025;ctx.fillStyle="#d8dfc7";ctx.fillRect(mx+Math.sin(i*2.7)*y*.12,y,8+(i%5)*7,1)}
+        ctx.globalAlpha=1;
+        const startY=horizon+(height-horizon)*.36;
+        for(const item of lanterns){
+          item.y-=dt*(18+item.speed);item.x+=Math.sin(now/900+item.phase)*dt*7;
+          ctx.globalAlpha=Math.max(0,Math.min(1,(height-item.y)/120));
+          ctx.shadowColor="#ffba62";ctx.shadowBlur=22;
+          ctx.fillStyle="#ffcf78";ctx.beginPath();ctx.ellipse(item.x,item.y,7,10,0,0,Math.PI*2);ctx.fill();
+          ctx.shadowBlur=0;ctx.fillStyle="#fff3c9";ctx.fillRect(item.x-2,item.y-1,4,5);
+        }
+        lanterns=lanterns.filter(item=>item.y>-35);ctx.globalAlpha=1;
+        if(pouring){
+          progress=Math.min(1,progress+dt/5);$("hold").style.setProperty("--p",progress);
+          [...$("verse").children].forEach((el,i)=>el.classList.toggle("on",progress>[.05,.36,.67][i]));
+          if(progress===1)finish(startY);
+        }
+        if(!reduced)requestAnimationFrame(paint);
+      }
+      function finish(startY=height*.75){
+        pouring=false;$("altar").classList.remove("pour");
+        const who=$("who").value.trim(), merit=merits[document.querySelector('[name="merit"]:checked').value][1];
+        $("done").textContent=`คุณแบ่งบุญจาก${merit}ให้${who?` ${who} และ`:""}สัมภเวสีที่ผ่านมาคืนนี้ ขอให้ทุกดวงพ้นทุกข์ และได้ไปเกิดในที่ดีๆ`;
+        for(let i=0;i<11;i++)lanterns.push({x:width*(.12+i*.073),y:startY+Math.random()*100,speed:Math.random()*22,phase:Math.random()*6});
+        count++;try{localStorage.setItem("merit-stars",String(count))}catch{}
+        $("stars").textContent=count>1?`ดาวสีทองบนฟ้า ${thai(count)} ดวง คือทุกครั้งที่คุณเคยแบ่งบุญ`:"ดาวสีทองดวงใหม่บนฟ้า คือบุญที่คุณแบ่งคืนนี้";
+        go(4);
+      }
+      $("b0").onclick=()=>go(1);
+      $("b1").onclick=()=>{$("altar").classList.add("lit");go(2)};
+      $("candle").onclick=()=>{if(step===1){$("altar").classList.add("lit");go(2)}};
+      $("b2").onclick=()=>go(3);
+      $("who").onkeydown=e=>{if(e.key==="Enter")$("b2").click()};
+      const hold=$("hold");
+      const stop=()=>{pouring=false};
+      hold.onpointerdown=e=>{e.preventDefault();hold.focus({preventScroll:true});try{hold.setPointerCapture(e.pointerId)}catch{}pouring=true};
+      hold.onpointerup=hold.onpointercancel=stop;hold.oncontextmenu=e=>e.preventDefault();
+      hold.onkeydown=e=>{if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();pouring=true}};
+      hold.onkeyup=hold.onblur=stop;
+      $("again").onclick=()=>{progress=0;hold.style.setProperty("--p",0);$("who").value="";lanterns=[];[...$("verse").children].forEach(el=>el.classList.remove("on"));go(2)};
+      addEventListener("resize",resize);resize();requestAnimationFrame(paint);
+    })();
+  </script>
+</body>
+</html>
